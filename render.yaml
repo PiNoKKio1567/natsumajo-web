@@ -1,15 +1,10 @@
-# Render 静态站:一个门户页 + 三个浏览器游戏。
-# 游戏本体都远超 Git 仓库能收的体量,所以都放在 GitHub Release 附件里,构建时拉下来:
-#   夏の魔女        game.pck            528 MB
-#   ふしだら幻想郷  fushidara/game.pck  258 MB
-#   Sukidara        sukidara/game.zip   239 MB (+ 1.8 GB 影片,分三个 tar,按需摊到 sukidara/game/)
-# 仓库本身保持小、可 clone。
 services:
   - type: web
-    name: natsumajo-web
+    name: natsumajo
     runtime: static
     buildCommand: |
       set -e
+      mkdir -p fushidara itsuki
       (curl -fL -o game.pck "$PCK_URL" || wget -qO game.pck "$PCK_URL")
       (curl -fL -o fushidara/game.pck "$PCK_URL_FUSHIDARA" || wget -qO fushidara/game.pck "$PCK_URL_FUSHIDARA")
       curl -fL -o sukidara/game.zip https://github.com/PiNoKKio1567/natsumajo-web/releases/download/v1/sukidara-game.zip
@@ -18,8 +13,12 @@ services:
         tar -xf /tmp/sukidara-videos-$i.tar -C sukidara/
         rm -f /tmp/sukidara-videos-$i.tar
       done
+      curl -fL -o /tmp/itsuki-web.tar https://github.com/PiNoKKio1567/natsumajo-web/releases/download/v1/itsuki-web.tar
+      tar -xf /tmp/itsuki-web.tar -C itsuki/
+      rm -f /tmp/itsuki-web.tar
       ls -l game.pck fushidara/game.pck sukidara/game.zip
       find sukidara/game -type f | wc -l
+      find itsuki -type f | wc -l
     staticPublishPath: .
     envVars:
       - key: PCK_URL
@@ -27,7 +26,6 @@ services:
       - key: PCK_URL_FUSHIDARA
         sync: false
     headers:
-      # Godot 的线程版和 Ren'Py 的 wasm 都要跨源隔离的页面(SharedArrayBuffer)。
       - path: /*
         name: Cross-Origin-Opener-Policy
         value: same-origin
@@ -37,7 +35,6 @@ services:
       - path: /*
         name: Cross-Origin-Resource-Policy
         value: same-origin
-      # 这些包发出去就不会再改,让浏览器自己留着。
       - path: /game.pck
         name: Cache-Control
         value: public, max-age=31536000, immutable
@@ -50,11 +47,9 @@ services:
       - path: /fushidara/godot.wasm
         name: Cache-Control
         value: public, max-age=31536000, immutable
-      # Sukidara 的影片(1.8 GB)看到哪下哪,一次下完就不会再变。
       - path: /sukidara/game/*
         name: Cache-Control
         value: public, max-age=31536000, immutable
-      # 引擎和游戏包留着可能还要修,缓存一天就够。
       - path: /sukidara/game.zip
         name: Cache-Control
         value: public, max-age=86400
@@ -62,5 +57,17 @@ services:
         name: Cache-Control
         value: public, max-age=86400
       - path: /sukidara/renpy.data
+        name: Cache-Control
+        value: public, max-age=86400
+      - path: /itsuki/img/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      - path: /itsuki/audio/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      - path: /itsuki/fonts/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      - path: /itsuki/js/libs/*
         name: Cache-Control
         value: public, max-age=86400
