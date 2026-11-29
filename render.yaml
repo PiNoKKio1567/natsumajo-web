@@ -4,21 +4,25 @@ services:
     runtime: static
     buildCommand: |
       set -e
-      mkdir -p fushidara itsuki
+      mkdir -p fushidara itsuki houkago
       (curl -fL -o game.pck "$PCK_URL" || wget -qO game.pck "$PCK_URL")
       (curl -fL -o fushidara/game.pck "$PCK_URL_FUSHIDARA" || wget -qO fushidara/game.pck "$PCK_URL_FUSHIDARA")
       curl -fL -o sukidara/game.zip https://github.com/PiNoKKio1567/natsumajo-web/releases/download/v1/sukidara-game.zip
       for i in 1 2 3; do
-        curl -fL -o /tmp/sukidara-videos-$i.tar "https://github.com/PiNoKKio1567/natsumajo-web/releases/download/v1/sukidara-videos-$i.tar"
+        curl -fL -o /tmp/sukidara-videos-$i.tar https://github.com/PiNoKKio1567/natsumajo-web/releases/download/v1/sukidara-videos-$i.tar
         tar -xf /tmp/sukidara-videos-$i.tar -C sukidara/
         rm -f /tmp/sukidara-videos-$i.tar
       done
       curl -fL -o /tmp/itsuki-web.tar https://github.com/PiNoKKio1567/natsumajo-web/releases/download/v1/itsuki-web.tar
       tar -xf /tmp/itsuki-web.tar -C itsuki/
       rm -f /tmp/itsuki-web.tar
+      curl -fL -o /tmp/houkago-web.tar https://github.com/PiNoKKio1567/natsumajo-web/releases/download/v1/houkago-web.tar
+      tar -xf /tmp/houkago-web.tar -C houkago/
+      rm -f /tmp/houkago-web.tar
       ls -l game.pck fushidara/game.pck sukidara/game.zip
       find sukidara/game -type f | wc -l
       find itsuki -type f | wc -l
+      find houkago -type f | wc -l
     staticPublishPath: .
     envVars:
       - key: PCK_URL
