@@ -1,0 +1,68 @@
+/* Hospital Seduction — 移动端适配与虚拟按键 */
+html, body {
+  margin: 0; padding: 0; height: 100%;
+  background: #000; overflow: hidden;
+  -webkit-user-select: none; user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none;
+  overscroll-behavior: none;
+}
+#unity-container {
+  position: fixed; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: #000;
+}
+#unity-canvas { display: block; outline: none; }
+#unity-footer { display: none !important; }
+#unity-loading-bar { z-index: 5; }
+
+/* 虚拟按键层 */
+#vc { position: fixed; inset: 0; z-index: 20; display: none; pointer-events: none; }
+#vc.on { display: block; }
+#vc .btn {
+  position: absolute; pointer-events: auto;
+  display: flex; align-items: center; justify-content: center;
+  font: 600 3.2vmin/1 system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: rgba(255,255,255,.82);
+  background: rgba(20,20,24,.30);
+  border: 1px solid rgba(255,255,255,.30);
+  border-radius: 1.6vmin;
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  transition: background .08s, transform .08s;
+  touch-action: none;
+}
+#vc .btn.down { background: rgba(255,255,255,.30); transform: scale(.94); }
+#vc .btn.round { border-radius: 50%; }
+
+/* 左下：方向键 3×3 */
+#vc .pad { position: absolute; left: 2vmin; bottom: 2vmin; width: 38vmin; height: 38vmin; pointer-events: none; }
+#vc .pad .btn { width: 12vmin; height: 12vmin; }
+#vc .pad .u { left: 13vmin; top: 0; }
+#vc .pad .l { left: 0; top: 13vmin; }
+#vc .pad .r { left: 26vmin; top: 13vmin; }
+#vc .pad .d { left: 13vmin; top: 26vmin; }
+
+/* 右下：动作键 */
+#vc .keys { position: absolute; right: 2vmin; bottom: 2vmin; width: 40vmin; height: 38vmin; pointer-events: none; }
+#vc .keys .btn { width: 12vmin; height: 12vmin; }
+#vc .keys .a { right: 0; bottom: 0; width: 14vmin; height: 14vmin; font-size: 4vmin; }
+#vc .keys .b { right: 15vmin; bottom: 1vmin; }
+#vc .keys .f { right: 0; bottom: 15vmin; }
+#vc .keys .sp { right: 15vmin; bottom: 15vmin; }
+#vc .keys .tab { right: 0; bottom: 28vmin; }
+#vc .keys .map { right: 15vmin; bottom: 28vmin; }
+
+/* 顶部小工具 */
+#vc .top { position: absolute; right: 2vmin; top: 2vmin; pointer-events: none; }
+#vc .top .btn { position: static; display: inline-flex; width: 9vmin; height: 9vmin; font-size: 2.6vmin; margin-left: 1vmin; }
+
+/* 竖屏提示 */
+#rot {
+  position: fixed; inset: 0; z-index: 40; display: none;
+  align-items: center; justify-content: center; flex-direction: column;
+  background: #0b0b0d; color: #9a9a9a; gap: 3vmin;
+  font: 500 4vmin/1.5 system-ui, sans-serif; letter-spacing: .1em;
+}
+#rot.on { display: flex; }
+#rot .ico { font-size: 12vmin; opacity: .5; }
