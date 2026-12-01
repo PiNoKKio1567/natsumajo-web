@@ -6,12 +6,15 @@
 </script>
 
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <title>Unity WebGL Player | Hospital Seduction</title>
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
     <link rel="stylesheet" href="TemplateData/style.css">
+    <link rel="stylesheet" href="ui-mobile.css">
   </head>
   <body>
+    <div id="rot"><div class="ico">▭</div><div>请横过来</div></div>
     <div id="unity-container" class="unity-desktop">
       <canvas id="unity-canvas" width=960 height=600 tabindex="-1"></canvas>
       <div id="unity-loading-bar">
@@ -122,5 +125,6 @@
       document.body.appendChild(script);
 
     </script>
+      <script src="ui-mobile.js"></script>
   </body>
 </html>
