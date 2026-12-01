@@ -16,6 +16,11 @@ services:
       curl -fL -o /tmp/itsuki-web.tar https://github.com/PiNoKKio1567/natsumajo-web/releases/download/v1/itsuki-web.tar
       tar -xf /tmp/itsuki-web.tar -C itsuki/
       rm -f /tmp/itsuki-web.tar
+      mkdir -p hospital/g
+      curl -fL -o /tmp/hospital-webgl.tar.gz https://github.com/PiNoKKio1567/natsumajo-web/releases/download/v1/hospital-webgl.tar.gz
+      tar -xzf /tmp/hospital-webgl.tar.gz -C hospital/g
+      rm -f /tmp/hospital-webgl.tar.gz
+      find hospital -type f | wc -l
       ls -l game.pck fushidara/game.pck sukidara/game.zip
       find sukidara/game -type f | wc -l
       find itsuki -type f | wc -l
@@ -26,6 +31,9 @@ services:
       - key: PCK_URL_FUSHIDARA
         sync: false
     headers:
+      - path: /hospital/g/Build/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
       - path: /*
         name: Cross-Origin-Opener-Policy
         value: same-origin
