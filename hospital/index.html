@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Hospital Seduction</title>
+<style>
+  html,body{height:100%;margin:0}
+  body{background:#111;color:#ddd;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+       display:flex;align-items:center;justify-content:center}
+  .box{width:300px;text-align:center}
+  h1{font-size:15px;font-weight:500;letter-spacing:.14em;color:#8b8b8b;margin:0 0 26px}
+  input{width:100%;box-sizing:border-box;padding:11px 13px;border:1px solid #2c2c2c;border-radius:5px;
+        background:#191919;color:#e8e8e8;font-size:14px;outline:none;text-align:center;letter-spacing:.1em}
+  input:focus{border-color:#454545}
+  button{width:100%;margin-top:12px;padding:11px;border:0;border-radius:5px;background:#262626;color:#ccc;
+         font-size:13px;letter-spacing:.2em;cursor:pointer}
+  button:hover{background:#303030}
+  .err{color:#b45;font-size:12px;height:16px;margin-top:12px;letter-spacing:.05em}
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>HOSPITAL SEDUCTION</h1>
+  <input id="pw" type="password" autocomplete="off" placeholder="口令" autofocus>
+  <button id="go">进入</button>
+  <div class="err" id="err"></div>
+</div>
+<script>
+var H = "91ceebefd1f79cc9a9ea1580d2f225256d65a532f1188673b26fb6331fd56d16";
+function hex(buf){return Array.prototype.map.call(new Uint8Array(buf),
+  function(b){return b.toString(16).padStart(2,"0");}).join("");}
+async function submit(){
+  var v = document.getElementById("pw").value;
+  if(!v) return;
+  var d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(v));
+  if(hex(d) === H){
+    try{ sessionStorage.setItem("hs_ok", H); }catch(e){}
+    location.replace("g/");
+  } else {
+    document.getElementById("err").textContent = "口令不对";
+    document.getElementById("pw").value = "";
+  }
+}
+document.getElementById("go").addEventListener("click", submit);
+document.getElementById("pw").addEventListener("keydown", function(e){ if(e.key==="Enter") submit(); });
+</script>
+</body>
+</html>
