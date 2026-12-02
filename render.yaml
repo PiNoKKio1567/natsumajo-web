@@ -21,6 +21,11 @@ services:
       tar -xzf /tmp/hospital-webgl.tar.gz -C hospital/g
       rm -f /tmp/hospital-webgl.tar.gz
       find hospital -type f | wc -l
+      mkdir -p lovemaniac
+      curl -fL -o /tmp/lovemaniac-web.tar.gz https://github.com/PiNoKKio1567/natsumajo-web/releases/download/v1/lovemaniac-web.tar.gz
+      tar -xzf /tmp/lovemaniac-web.tar.gz -C lovemaniac
+      rm -f /tmp/lovemaniac-web.tar.gz
+      find lovemaniac -type f | wc -l
       ls -l game.pck fushidara/game.pck sukidara/game.zip
       find sukidara/game -type f | wc -l
       find itsuki -type f | wc -l
@@ -32,6 +37,12 @@ services:
         sync: false
     headers:
       - path: /hospital/g/Build/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      - path: /lovemaniac/index.pck
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      - path: /lovemaniac/index.wasm
         name: Cache-Control
         value: public, max-age=31536000, immutable
       - path: /*
